@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Free Windows runner disk space
         if: startsWith( matrix.os, 'windows' )
-        uses: justinthelaw/maximize-github-runner-space@v0.12.3
+        uses: justinthelaw/maximize-github-runner-space@v0.12.5
         with:
           skip-components: visual-studio, xcode, docker-images
       - uses: actions/checkout@v7
@@ -55,7 +55,7 @@ jobs:
       - name: Install Windows dependencies
         if: startsWith( matrix.os, 'windows' )
         shell: powershell
-        run: choco install -y zip ninja
+        run: choco install -y zip unzip ninja
       - name: Install macOS dependencies
         if: startsWith( matrix.os, 'macos' )
         run: brew install zip ninja libfido2 libcbor
